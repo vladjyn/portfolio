@@ -73,6 +73,14 @@ const projects = [
     skills: ["Go", "HTML/CSS", "JavaScript"],
     githubUrl: "https://github.com/Mathis-Pain/Forum",
   },
+  {
+    name: "GraphQL",
+    image: "./img/graphql.png",
+    description:
+      "Site web avec appels à une API GraphQL qui affichent les données scolaires. Projet scolaire.",
+    skills: ["HTML/CSS", "JavaScript"],
+    githubUrl: null,
+  },
 ];
 // ==================== NAVIGATION ====================
 
