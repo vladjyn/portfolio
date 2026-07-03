@@ -10,7 +10,6 @@ const skills = [
       { name: "React Native", icon: "devicon-react-original colored" },
     ],
   },
-
   {
     category: "Backend",
     items: [
@@ -19,7 +18,6 @@ const skills = [
       { name: "API REST", icon: "fa-solid fa-link" },
     ],
   },
-
   {
     category: "Base de données",
     items: [
@@ -28,7 +26,6 @@ const skills = [
       { name: "SQL", icon: "devicon-azuresqldatabase-plain colored" },
     ],
   },
-
   {
     category: "Outils",
     items: [
@@ -53,7 +50,7 @@ const projects = [
     name: "MyTicket",
     image: "./img/myticket.png",
     description:
-      "Application mobile de gestion et d'achat de tickets. Projet personnel de fin d'études.",
+      "Application mobile de gestion de tickets. Projet personnel de fin d'études.",
     skills: ["TypeScript", "Go", "React Native", "SQLite"],
     githubUrl: "https://github.com/vladjyn/myticket",
   },
@@ -61,9 +58,9 @@ const projects = [
     name: "Groupie Tracker",
     image: "./img/groupieTracker.png",
     description:
-      "Site internet qui affiche une liste d’artistes et leurs concerts via des requêtes à une API REST. Projet scolaire.",
+      "Site internet qui affiche une liste d'artistes et leurs concerts via des requêtes à une API REST. Projet scolaire.",
     skills: ["Go", "HTML", "CSS"],
-    githubUrl: null, // Pas de lien fourni
+    githubUrl: null,
   },
   {
     name: "Forum",
@@ -77,14 +74,14 @@ const projects = [
     name: "GraphQL",
     image: "./img/graphql.png",
     description:
-      "Site web avec appels à une API GraphQL qui affichent les données scolaires. Projet scolaire.",
+      "Site web qui affiche les données d'un profil étudiant avec requêtes à une API GraphQL. Projet scolaire.",
     skills: ["HTML/CSS", "JavaScript"],
     githubUrl: null,
   },
 ];
+
 // ==================== NAVIGATION ====================
 
-// Mobile menu toggle
 const mobileToggle = document.getElementById("mobileToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -93,7 +90,6 @@ mobileToggle.addEventListener("click", () => {
   navLinks.classList.toggle("active");
 });
 
-// Active link on scroll
 const sections = document.querySelectorAll("section");
 const navLinksArray = document.querySelectorAll(".nav-link");
 
@@ -101,8 +97,7 @@ window.addEventListener("scroll", () => {
   let current = "";
   sections.forEach((section) => {
     const sectionTop = section.offsetTop;
-    const sectionHeight = section.clientHeight;
-    if (window.pageYOffset >= sectionTop - 100) {
+    if (window.pageYOffset >= sectionTop - 120) {
       current = section.getAttribute("id");
     }
   });
@@ -114,16 +109,14 @@ window.addEventListener("scroll", () => {
     }
   });
 
-  // Nav shadow on scroll
   const navbar = document.getElementById("navbar");
-  if (window.scrollY > 50) {
+  if (window.scrollY > 40) {
     navbar.classList.add("scrolled");
   } else {
     navbar.classList.remove("scrolled");
   }
 });
 
-// Close mobile menu on link click
 navLinksArray.forEach((link) => {
   link.addEventListener("click", () => {
     mobileToggle.classList.remove("active");
@@ -131,22 +124,19 @@ navLinksArray.forEach((link) => {
   });
 });
 
-// ==================== SKILLS BADGES ====================
+// ==================== SKILLS ====================
 
 function generateSkills() {
   const skillsGrid = document.getElementById("skillsGrid");
-
   skillsGrid.innerHTML = "";
 
   skills.forEach((group) => {
     const section = document.createElement("div");
-    section.className = "skills-section";
+    section.className = "skills-section reveal";
 
     section.innerHTML = `
             <h3>${group.category}</h3>
-
             <div class="badges">
-
                 ${group.items
                   .map(
                     (skill) => `
@@ -157,7 +147,6 @@ function generateSkills() {
                 `,
                   )
                   .join("")}
-
             </div>
         `;
 
@@ -165,7 +154,7 @@ function generateSkills() {
   });
 }
 
-// ==================== PROJETS GRID ====================
+// ==================== PROJETS ====================
 
 function generateProjects() {
   const grid = document.getElementById("projectsGrid");
@@ -175,14 +164,13 @@ function generateProjects() {
 
   projects.forEach((project) => {
     const projectCard = document.createElement("div");
-    projectCard.className = "project-card-modern";
+    projectCard.className = "project-card-modern reveal";
 
     grid.appendChild(projectCard);
 
-    // Construction de la structure de la carte
     projectCard.innerHTML = `
       <div class="project-image-container">
-          <img src="${project.image}" alt="${project.name}" class="project-img">
+          <img src="${project.image}" alt="${project.name}" class="project-img" loading="lazy">
       </div>
       <div class="project-info">
           <h3>${project.name}</h3>
@@ -199,13 +187,32 @@ function generateProjects() {
                      </svg>
                      GitHub
                    </a>`
-                  : `<span class="project-btn disabled">Indisponible sur Github</span>`
+                  : `<span class="project-btn disabled">Indisponible sur GitHub</span>`
               }
           </div>
       </div>
     `;
   });
 }
+
+// ==================== SCROLL REVEAL ====================
+
+function initScrollReveal() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15 },
+  );
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
 // ==================== FORMULAIRE CONTACT ====================
 
 const contactForm = document.getElementById("contactForm");
@@ -230,7 +237,7 @@ contactForm.addEventListener("submit", async (e) => {
     });
 
     if (response.ok) {
-      formMessage.textContent = "Message envoyé avec succès !";
+      formMessage.textContent = "Message envoyé avec succès.";
       formMessage.className = "form-message success";
       contactForm.reset();
     } else {
@@ -252,4 +259,5 @@ contactForm.addEventListener("submit", async (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   generateSkills();
   generateProjects();
+  initScrollReveal();
 });

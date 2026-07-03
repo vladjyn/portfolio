@@ -4,21 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valentine Ladjyn - Portfolio</title>
+    <title>Valentine Ladjyn — Développeuse Full-Stack</title>
     <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
     <!-- ==================== NAVIGATION ==================== -->
     <nav id="navbar">
-        <div class="logo">Portfolio</div>
+        <div class="logo">Valentine Ladjyn</div>
         <ul class="nav-links" id="navLinks">
             <li><a href="#accueil" class="nav-link active">Accueil</a></li>
             <li><a href="#apropos" class="nav-link">À propos</a></li>
@@ -36,61 +39,93 @@
 
     <!-- ==================== HERO SECTION ==================== -->
     <section id="accueil">
-        <div class="hero-bg">
-            <div class="circle circle1"></div>
-            <div class="circle circle2"></div>
-            <div class="circle circle3"></div>
-        </div>
-        <div class="hero-content">
-            <h1>Valentine <span class="highlight">Ladjyn</span></h1>
-            <p class="role">Développeuse full-stack apprenante</p>
+        <div class="hero-inner">
+            <p class="kicker">Portfolio — 2026</p>
+            <h1>Développeuse full-stack,<br><em>entre rigueur et créativité.</em></h1>
+            <span class="hero-rule" aria-hidden="true"></span>
+            <p class="role">Étudiante en développement full-stack, je conçois des applications complètes —
+                du backend au frontend — avec le souci du détail et l'envie d'apprendre.</p>
+            <div class="hero-actions">
+                <a href="#projets" class="btn-primary">Découvrir mes projets</a>
+                <a href="#contact" class="btn-ghost">Me contacter</a>
+            </div>
         </div>
     </section>
 
     <!-- ==================== À PROPOS ==================== -->
     <section id="apropos">
-        <h2>À propos</h2>
+        <div class="section-head">
+            <p class="kicker">01 — Présentation</p>
+            <h2>À propos</h2>
+        </div>
         <div class="about-content">
-            <p>Étudiante en développement full-stack, j’adore transformer des idées en expériences interactives. Entre
-                logique du code et sens du design, je m’épanouis à créer des projets complets, du backend au frontend.
-                J’apprends vite, j’expérimente beaucoup, et je prends plaisir à voir mes lignes de code prendre vie.</p>
+            <div class="about-text">
+                <p class="lede">J'aime transformer des idées en expériences interactives.</p>
+                <p>Entre logique du code et sens du design, je m'épanouis à créer des projets complets, du backend
+                    au frontend. J'apprends vite, j'expérimente beaucoup, et je prends plaisir à voir mes lignes
+                    de code prendre vie.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Projets réalisés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Langages maîtrisés</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Curieuse</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- ==================== COMPÉTENCES ==================== -->
     <section id="competences">
-        <h2>Compétences</h2>
+        <div class="section-head">
+            <p class="kicker">02 — Savoir-faire</p>
+            <h2>Compétences</h2>
+        </div>
         <div class="skills-grid" id="skillsGrid"></div>
     </section>
 
     <!-- ==================== PROJETS ==================== -->
     <section id="projets">
-        <h2>Projets</h2>
+        <div class="section-head">
+            <p class="kicker">03 — Réalisations</p>
+            <h2>Projets</h2>
+        </div>
         <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
     <!-- ==================== CONTACT ==================== -->
     <section id="contact">
-        <h2>Contact</h2>
+        <div class="section-head">
+            <p class="kicker">04 — Contact</p>
+            <h2>Travaillons ensemble</h2>
+        </div>
         <div class="contact-container">
             <form class="contact-form" id="contactForm">
                 <div class="form-group">
                     <label for="name">Nom</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" placeholder="Votre nom" required>
                 </div>
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" placeholder="vous@exemple.com" required>
                 </div>
                 <div class="form-group">
                     <label for="message">Message</label>
-                    <textarea id="message" name="message" required></textarea>
+                    <textarea id="message" name="message" placeholder="Parlez-moi de votre projet..."
+                        required></textarea>
                 </div>
-                <button type="submit" class="submit-btn">Envoyer</button>
+                <button type="submit" class="submit-btn">Envoyer le message</button>
                 <div class="form-message" id="formMessage"></div>
             </form>
             <div class="contact-info">
-                <h3>Restons connectés</h3>
+                <h3>Restons connectées</h3>
                 <p>N'hésitez pas à me contacter pour discuter de vos projets ou d'opportunités de collaboration.</p>
                 <a href="https://www.linkedin.com/in/valentine-ladjyn-182020329?lipi=urn%3Ali%3Apage%3Ad_flagship3_messaging_conversation_detail%3BkUto6tCEQkGBOeQ0546Xsw%3D%3D"
                     target="_blank" class="linkedin-link">
@@ -106,7 +141,7 @@
 
     <!-- ==================== FOOTER ==================== -->
     <footer>
-        <p>&copy; 2025 Valentine Ladjyn. Tous droits réservés.</p>
+        <p>&copy; 2026 Valentine Ladjyn. Tous droits réservés.</p>
     </footer>
     <script src="script.js"></script>
 </body>
