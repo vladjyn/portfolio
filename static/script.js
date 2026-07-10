@@ -49,8 +49,7 @@ const projects = [
   {
     name: "MyTicket",
     image: "./img/myticket.png",
-    description:
-      "Application mobile de gestion de tickets. Projet personnel de fin d'études.",
+    description: "Application mobile de gestion de tickets. Projet personnel.",
     skills: ["TypeScript", "Go", "React Native", "SQLite"],
     githubUrl: "https://github.com/vladjyn/myticket",
   },
@@ -58,7 +57,7 @@ const projects = [
     name: "Groupie Tracker",
     image: "./img/groupieTracker.png",
     description:
-      "Site internet qui affiche une liste d'artistes et leurs concerts via des requêtes à une API REST. Projet scolaire.",
+      "Site internet qui affiche une liste d'artistes et leurs concerts via des requêtes à une API REST. Projet scolaire réalisé en groupe.",
     skills: ["Go", "HTML", "CSS"],
     githubUrl: null,
   },
@@ -66,7 +65,7 @@ const projects = [
     name: "Forum",
     image: "./img/Forum.png",
     description:
-      "Forum web avec gestion des posts, commentaires, likes et filtres d'authentification. Projet scolaire.",
+      "Forum web avec gestion des posts, commentaires, likes et filtres d'authentification. Projet scolaire réalisé en groupe.",
     skills: ["Go", "HTML/CSS", "JavaScript"],
     githubUrl: "https://github.com/Mathis-Pain/Forum",
   },
@@ -74,7 +73,15 @@ const projects = [
     name: "GraphQL",
     image: "./img/graphql.png",
     description:
-      "Site web qui affiche les données d'un profil étudiant avec requêtes à une API GraphQL. Projet scolaire.",
+      "Création d’une application web de profil étudiant connectée à une API GraphQL sécurisée par JWT, permettant de consulter ses données personnelles et de visualiser son parcours à travers des statistiques interactives et des graphiques SVG. Projet scolaire.",
+    skills: ["HTML/CSS", "JavaScript"],
+    githubUrl: null,
+  },
+  {
+    name: "Netcat",
+    image: "./img/netcat.png",
+    description:
+      "Création d’un serveur de chat TCP en Go inspiré de Netcat, permettant des connexions multi-clients avec gestion des messages en temps réel, identification des utilisateurs et synchronisation de l’historique via goroutines et channels. Projet scolaire.",
     skills: ["HTML/CSS", "JavaScript"],
     githubUrl: null,
   },
