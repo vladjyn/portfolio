@@ -21,7 +21,6 @@ func main() {
 	}
 
 	fmt.Printf("\nServeur portfolio démarré avec succès!\n")
-	fmt.Printf("Accédez au site: http://localhost:%s\n", port)
-
+	fmt.Printf("Listening on :%s\n", port)
 	log.Fatal(http.ListenAndServe(":"+port, nil))
 }
